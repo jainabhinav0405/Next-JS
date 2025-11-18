@@ -1,0 +1,49 @@
+Notes-
+
+1. Framework, progressive js, server side applications,dependency injection, higly modular.
+2. Why nest-
+    -> highly modular
+    -> class, functional based, frp.
+    -> loosely coupled code because of DI.
+    -> testing is easy.
+    -> shared state and resource(modules are signleton)
+3. other alternatives-
+    -> express
+    -> fastify
+4. project structure-
+    -> app.module.ts : root module of application
+    -> app.controlller.ts : basic controller for route handling 
+    -> app.service.ts : for services 
+    -> main.ts : entry file which creates the application instance.
+5. NestFactory -> class -> static methods -> create() ->  instance of application of type INestApplication
+6. By default, if any error happens while creating the application your app will exit with the code 1. 
+If you want to make it throw an error instead disable the option abortOnError (e.g., NestFactory.create(AppModule, { abortOnError: false })).
+
+7. can use both express and fastify for server, need to pass type of application in the create methods
+8. Controllers hold the rotuing logic and use a Decorator @Controller ewhich take the base route and nested routed are
+    setup with service functions.
+
+9. Responses are default 200 or 201 for post, we dont care about the response we just send it and nest manages it for us.
+     also we can use the response management of express by using the @Res Decorator in the function.
+     -> @Res({ passthrough: true }): to use both methods of handling Responses
+
+10. Requests are handled by declaring @Req Decorator,
+    -> it has decorators for eahc of its req, res attributes like, @params, @query, @body
+    -> when we use res or req decorators we specify nest to use library-specific mode.
+
+11. route wildcards-
+    -> task/*  : match everything after task/
+    -> params : path params
+
+12. status code:
+    -> are set earlier as static by @HttpStatus or using library specific mode by @res decorator
+13. Response header
+    -> can be set by @header of nest or use res.header of library specific mode that you are using.
+
+14. Redirect by @Redirect or res.redirect().
+    --> redirect takes url and status code, optional both, default 302.
+15. @Query decorator for query params.
+
+16. DTO- data transfere object.
+    -> a schema for data for sending and recieving
+    -> validation of data, sanitization of data by removing extra feilds, clean code.

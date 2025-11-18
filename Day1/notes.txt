@@ -1,0 +1,90 @@
+Backend Notes-
+
+1. Backend Technologies-
+    -> Language
+    -> Server
+    -> Databases
+    -> Api
+    -> Frameworks and Tools
+    -> Versionc control system
+
+2. API-
+    -> a way to communicate with devices, rules for communication
+    -> combination of req and res.
+    -> a way you can talk to server.
+3. Architechture of Api
+    -> Rest
+    -> Soap
+    -> graphQl etc.
+4. REST API
+    -> communication between client and server
+    -> use HTTP methods for sending request and recieve data in text,image,json,html etc(json is most common)
+    -> stateless-  meaning each request is a fresh request
+    -> REST APIs follow a set of conventions and constraints, such as consistent URL paths,
+     standardized HTTP methods, and status codes, to ensure smooth communication.
+5. Api endpoint-
+    -> specific url where requests are send.
+    -> we make functionality for each endpoint a user can call.
+6. Server-
+    -> a computer that responds to the client request,
+    -> send data or resources
+7. Folder Structure-
+    -> src Folder
+        -> index : hold all business logic
+        -> app: hold config logic like  cookies, urlencode etc.
+        -> constants: enums etc
+        -> Readme,.env etc
+        -> Database: data query functionality
+        -> Models: Structure of data
+        -> Controllers: alll functions which take data and do something
+        -> Routes,Middlewares
+        -> Utils: things tha will we used many times in the codes
+        -> More (depends).
+8. CORS-
+    -> CORS was introduced to allow safe, cross-origin requests and data sharing, while still providing the ability to restrict such requests to protect users' data.
+    -> CORS error occurs when a web application tries to make a request to a resource residing in a different domain, and the server does not approve the request based on its CORS policy.
+    -> browser attached "Origin header".
+9. how to solve CORS errors-
+    -> 1. Access-control-Allow-Origin: * for all or domain by cors module.
+    -> 2. can whitelist routes which request to your server.
+    -> 3. use proxy requests.
+
+10. HTTP-
+    -> rules for sending and recieving data on internet.
+    -> protocol for communication over www.
+11. HTTP vs  HTTPs-
+    -> s stands for secured.
+    -> how? : SSL/TLS protocols.
+    -> encryption and decryption of data, assymetric encryption
+
+12. HTTP headers-
+    -> headers include additional information with a message in request or response.
+    -> Request Header: contain info about the req and the client
+    -> Responsr Header: contain infor about src and response.
+    -> Representational Headers: info about body like encoding or compression applied
+    -> Payload Headers: Contain representation-independent information about payload data, including content length and the encoding used for transport.
+    -> Authentication Header: token info for Authentication
+    -> Accept: application/json
+    -> User-agent: info about the browser hwo made the request.
+    -> cookie,cache control,cors and security headers.
+
+13. HTTP request Structure-
+    -> request line
+    -> headers
+    -> body opyional
+14. HTTP response Structure-
+    -> resonse line with status codes
+    -> header
+    -> body/data
+15. Status codes-
+    -> 1XX: informational - 100: continue, 102: processing
+    -> 2XX: Success- 200: ok, 201: created, 202: accepted
+    -> 3XX: redirection- 307: temporary redirect, 308: permanent redirect
+    -> 4XX: client error: 400: bad request, 401: unauthorized etc
+    -> 5XX: server error: 500:internal server error, 504: gateway time out
+16. HTTP methods-
+    -> GET: retrieve a resource
+    -> DELETE: remove a resource
+    -> PUT: replace a resource
+    -> PATCH: chagne a part of resource
+    -> POST: interact with resource mostly add

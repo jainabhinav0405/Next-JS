@@ -1,0 +1,9 @@
+import { Module } from "@nestjs/common";
+import { KafkaProducerService } from "./service/kafka.producer.service";
+
+@Module({
+    imports:[],
+    providers:[KafkaProducerService],
+    exports:[KafkaProducerService],
+})
+export class KafkaModule{};

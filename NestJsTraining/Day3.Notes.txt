@@ -1,0 +1,30 @@
+Notes-
+
+1. Steps to connect to Database:
+    -> SynchroniseModule.forRoot()
+    -> pass options with Autoload true,
+    -> create models by sequelize-typescript
+    -> Autoload registers all the models, that are referced by forFeature().
+    -> use Injectmodel to use that model functions.
+
+2. Sequelize.transaction(()=>{}) takes an async function for transaction.
+3. multiple database connections with a name.
+
+4. Pipe for validation of data comming from a req.
+    -> Validation Pipe: uses class-validator package
+5.  -> pipes work on arguments process by a controller route handler.
+    -> it should be clear that when an exception is thrown in a Pipe, no controller method is subsequently executed.
+    -> we Pass the Pipe class in the function params, which checks the input (good , -> ,false -> exception )
+    -> we can aslo Pass the instance of Pipe class if we want to pass options like https code etc.
+6. Validation-:
+    -> in the controller, but will break the single responsibility principle,
+    -> can make a validation class, but must remember to call that valdiation.
+    -> schema based validation
+    -> as a pipe in the route
+
+7. Middleware-
+    -> can be a fnction or a class
+    -> class implements NestMidleware, use function defined what to do ?
+    -> next() for calling the next Middleware,
+    -> apply by making the module a nestModule, use config function to define all middle ware in that route.
+    -> configure method and consumer.apply.forroutes().

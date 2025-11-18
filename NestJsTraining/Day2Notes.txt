@@ -1,0 +1,60 @@
+Notes-
+
+1. Providers-
+    -> Services, Factories, Helpers are providers.
+    -> are classes and injected as dependency.
+    -> anything that can be injected as a dependency.
+
+2.   -> @Injectable marks a class available for dependency injection.
+     -> when we declare Services in module we mark them as injectable.
+     -> we can even inject values,any custom
+
+3. Inversion of control:
+    -> the class is not responsible for creating and managing object within that class, it is managed by
+    framework/container.
+4. Dependency Injection:
+    -> design pattern, where object are not created by class itself but managed by a framwrok container.
+5. Ioc Container:
+    -> a conatiner which holds the object of those classes which can be injected.
+    -> it knows what class needs what dependency.
+    -> wherever needed it gives the object to the class.
+6. How?
+    -> uses dependency tree and meta-data reflection.
+    -> flow : controller constructor scanned ->  needs some services -> check if those services are injectable
+            -> create or use already created instance of that service class -> give it to controller.
+7. Scope:
+    -> the scope of a provider is lifetime, meaning it is instatiated as module starts, and destroyed when app closes.
+8. Custom Providers:
+    -> providers are dependency which are injected, so the dependecny is not just of a class it could be any
+    value eg. a servide class, a factory class, a contant value, these are dynamically created.
+    -> even env values can be provider.
+    -> we dont write @injectable for custom we declare it manually in module with provider and useClass.
+    -> beacuse they are custom we use @Inject("CUSTOM_PROVIDER")
+9. Optional Providers:
+    -> throw no error if not instatiated. use @Optional
+
+10. Property based injection:
+    -> not in constructor, in class as Property.
+    -> if something is used in 1-2 methods, then use a Property based injection.
+11. @Module:
+    -> declares that it is a module,
+    -> options:
+        -> imports: modules that will be used inside this module,
+        -> controllers: various controllers inside a module,
+        -> providers: list various providers
+        -> exports: modules that can be used if they import this one, (A import B->B import C and export C,A also has C)
+    -> by default all modules are signleton hence can be shared among other modules.
+    -> when we import a module, we also get the instance of the services it had.
+    -> a single instance of a service is passed to all module that import the module.
+
+12. Global Modules:
+    -> module whose providers are needed anywhere in the application
+13. Dynamic Modules:
+    -> modules that depends on options your configurations,
+    Steps-
+        1. make the config/options interface
+        2. create module with empty options
+        3. class have a register method , which returns the dynamic module
+        4. use module.register in import with options passed to get the dynamic module.
+
+14. 
